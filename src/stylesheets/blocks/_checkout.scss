@@ -1,0 +1,270 @@
+// Checkout Page Styles
+
+.checkout-header {
+  margin-bottom: $spacing-3xl;
+
+  h1 {
+    color: $text-primary;
+    font-size: $font-size-5xl;
+    font-weight: $font-weight-bold;
+    letter-spacing: $letter-spacing-tight;
+  }
+}
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: $spacing-2xl;
+
+  .checkout-form {
+    .p-card {
+      border-radius: $radius-xl;
+      box-shadow: $shadow-card;
+      background: $bg-primary;
+      padding: $spacing-xl;
+    }
+
+    h2 {
+      margin: 0 0 $spacing-2xl 0;
+      color: $text-primary;
+      font-size: $font-size-3xl;
+      font-weight: $font-weight-bold;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-2xl;
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-sm;
+
+        &.full-width {
+          grid-column: 1 / -1;
+        }
+
+        label {
+          font-weight: $font-weight-semibold;
+          color: $text-secondary;
+          font-size: $font-size-sm;
+        }
+
+        small.p-error {
+          color: $danger-color;
+          font-size: $font-size-xs;
+          margin-top: 0.25rem;
+        }
+      }
+    }
+
+    .payment-methods {
+      margin: $spacing-xl 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: $spacing-md;
+
+      .payment-option {
+        .p-field-radiobutton {
+          @include flex-center;
+          gap: $spacing-md;
+          padding: $spacing-md;
+          border: 2px solid $border-color;
+          border-radius: $radius-lg;
+          background: $bg-light;
+          cursor: pointer;
+          transition: $transition-all;
+          box-shadow: $shadow-sm;
+
+          &:hover {
+            border-color: $border-dark;
+            box-shadow: $shadow-md;
+          }
+
+          &.selected {
+            border-color: $primary-color;
+            background: rgba($primary-color, 0.05);
+            box-shadow: 0 4px 12px rgba($primary-color, 0.1);
+          }
+
+          label {
+            cursor: pointer;
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            color: $text-secondary;
+          }
+        }
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      gap: $spacing-md;
+      margin-top: $spacing-xl;
+
+      .p-button {
+        flex: 1;
+        padding: $spacing-md $spacing-2xl;
+        font-size: $font-size-xl;
+        border-radius: $radius-lg;
+        transition: $transition-all;
+
+        &.p-button-success {
+          background: $success-color;
+          border-color: $success-color;
+          box-shadow: $shadow-button-success;
+
+          &:hover {
+            background: $success-dark;
+            border-color: $success-dark;
+            @include hover-lift;
+            box-shadow: 0 6px 16px rgba($success-color, 0.4);
+          }
+        }
+
+        &.p-button-secondary {
+          background: $gray-200;
+          border-color: $gray-200;
+          color: $text-secondary;
+          box-shadow: $shadow-md;
+
+          &:hover {
+            background: $gray-300;
+            border-color: $gray-300;
+            transform: translateY(-2px);
+            box-shadow: $shadow-lg;
+          }
+        }
+      }
+    }
+  }
+
+  .order-summary {
+    position: sticky;
+    top: $spacing-xl;
+    height: fit-content;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-card;
+    background: $bg-primary;
+    padding: $spacing-xl;
+
+    h2 {
+      margin: 0 0 $spacing-2xl 0;
+      color: $text-primary;
+      font-size: $font-size-3xl;
+      font-weight: $font-weight-bold;
+    }
+
+    .summary-items {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-md;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: $spacing-sm;
+      @include scrollbar-styled;
+
+      .summary-item {
+        display: grid;
+        grid-template-columns: 80px 1fr auto;
+        gap: $spacing-2xl;
+        align-items: center;
+        padding: $spacing-md;
+        background: $gradient-light;
+        border-radius: $radius-lg;
+        border: 1px solid $border-color;
+        transition: $transition-all;
+
+        &:hover {
+          box-shadow: $shadow-lg;
+          border-color: $border-dark;
+        }
+
+        img {
+          width: 80px;
+          height: 80px;
+          @include image-cover;
+          border-radius: $radius-md;
+          box-shadow: $shadow-md;
+        }
+
+        .item-details {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+
+          .item-name {
+            font-weight: $font-weight-semibold;
+            color: $text-secondary;
+            font-size: $font-size-base;
+          }
+
+          .item-quantity {
+            color: $text-muted;
+            font-size: $font-size-sm;
+          }
+        }
+
+        .item-price {
+          font-weight: $font-weight-bold;
+          color: $primary-color;
+          font-size: $font-size-lg;
+        }
+      }
+    }
+
+    .summary-totals {
+      margin-top: $spacing-xl;
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin: $spacing-md 0;
+        font-size: $font-size-lg;
+        color: $text-secondary;
+
+        &.total {
+          font-size: $font-size-4xl;
+          font-weight: $font-weight-bold;
+          @include gradient-text;
+          margin-top: $spacing-2xl;
+          padding-top: $spacing-2xl;
+          border-top: 1px solid $border-color;
+        }
+
+        .discount {
+          color: $success-color;
+          font-weight: $font-weight-semibold;
+        }
+      }
+    }
+  }
+}
+
+@include respond-to($breakpoint-lg) {
+  .checkout-content {
+    grid-template-columns: 1fr;
+
+    .order-summary {
+      position: static;
+    }
+
+    .checkout-form {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+
+@include mobile {
+  .checkout-content {
+    .checkout-form {
+      .form-actions {
+        flex-direction: column;
+      }
+    }
+  }
+}
+

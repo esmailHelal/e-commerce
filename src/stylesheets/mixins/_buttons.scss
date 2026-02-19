@@ -1,0 +1,79 @@
+// Button Mixins
+
+@mixin button-base {
+  padding: 1rem 1.5rem;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-lg;
+  transition: $transition-all;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: $primary-color;
+  color: $white;
+  box-shadow: $shadow-button;
+
+  &:hover {
+    background: $primary-dark;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+@mixin button-success {
+  @include button-base;
+  background: $success-color;
+  color: $white;
+  box-shadow: $shadow-button-success;
+
+  &:hover {
+    background: $success-dark;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: $gray-200;
+  color: $text-secondary;
+  box-shadow: $shadow-md;
+
+  &:hover {
+    background: $gray-300;
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin button-outline {
+  @include button-base;
+  background: transparent;
+  border: 2px solid $primary-color;
+  color: $primary-color;
+
+  &:hover {
+    background: $primary-color;
+    color: $white;
+  }
+}
+

@@ -1,0 +1,40 @@
+// PrimeNG Card Overrides
+
+.p-card {
+  box-shadow: $shadow-card;
+  border-radius: $radius-xl;
+  border: 1px solid $border-color;
+  background: $bg-primary;
+
+  .p-card-header {
+    border-radius: $radius-xl $radius-xl 0 0;
+    overflow: hidden;
+  }
+
+  .p-card-body {
+    padding: $spacing-2xl;
+  }
+
+  .p-card-title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  .p-card-subtitle {
+    color: $text-muted;
+    margin-bottom: $spacing-lg;
+  }
+
+  .p-card-content {
+    color: $text-secondary;
+    line-height: $line-height-relaxed;
+  }
+
+  .p-card-footer {
+    padding-top: $spacing-lg;
+    border-top: 1px solid $border-color;
+  }
+}
+

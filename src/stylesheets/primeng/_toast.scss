@@ -1,0 +1,204 @@
+// PrimeNG Toast Overrides
+
+.p-toast {
+  opacity: 1;
+  z-index: $z-toast;
+
+  .p-toast-message {
+    margin: 0 0 $spacing-md 0;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-toast;
+    backdrop-filter: blur(10px);
+    border: none;
+    overflow: hidden;
+    animation: slideInRight 0.4s $ease-in-out;
+
+    .p-toast-message-content {
+      padding: $spacing-lg $spacing-2xl;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+
+      .p-toast-message-icon {
+        font-size: 1.75rem;
+        flex-shrink: 0;
+      }
+
+      .p-toast-message-text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        .p-toast-summary {
+          font-weight: $font-weight-bold;
+          font-size: $font-size-lg;
+          line-height: $line-height-tight;
+        }
+
+        .p-toast-detail {
+          font-weight: $font-weight-normal;
+          font-size: $font-size-sm;
+          line-height: $line-height-normal;
+          opacity: 0.9;
+        }
+      }
+
+      .p-toast-icon-close {
+        width: 2rem;
+        height: 2rem;
+        border-radius: $radius-md;
+        transition: $transition-all;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        .p-toast-icon-close-icon {
+          font-size: $font-size-lg;
+        }
+
+        &:hover {
+          transform: scale(1.1);
+          background: rgba(0, 0, 0, 0.1);
+        }
+
+        &:active {
+          transform: scale(0.95);
+        }
+
+        &:focus {
+          outline: none;
+          box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+        }
+      }
+    }
+
+    // Success Toast
+    &.p-toast-message-success {
+      background: $gradient-success;
+      color: $white;
+
+      .p-toast-message-icon,
+      .p-toast-icon-close,
+      .p-toast-icon-close-icon {
+        color: $white;
+      }
+
+      .p-toast-message-icon {
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+    }
+
+    // Info Toast
+    &.p-toast-message-info {
+      background: $gradient-info;
+      color: $white;
+
+      .p-toast-message-icon,
+      .p-toast-icon-close,
+      .p-toast-icon-close-icon {
+        color: $white;
+      }
+
+      .p-toast-message-icon {
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+    }
+
+    // Warning Toast
+    &.p-toast-message-warn {
+      background: $gradient-warning;
+      color: $white;
+
+      .p-toast-message-icon,
+      .p-toast-icon-close,
+      .p-toast-icon-close-icon {
+        color: $white;
+      }
+
+      .p-toast-message-icon {
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+    }
+
+    // Error Toast
+    &.p-toast-message-error {
+      background: $gradient-danger;
+      color: $white;
+
+      .p-toast-message-icon,
+      .p-toast-icon-close,
+      .p-toast-icon-close-icon {
+        color: $white;
+      }
+
+      .p-toast-message-icon {
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+    }
+  }
+}
+
+// Toast Animations
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.p-toast-message-exit {
+  animation: slideOutRight 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+// Responsive Toast Design
+@include mobile {
+  .p-toast {
+    .p-toast-message {
+      .p-toast-message-content {
+        padding: $spacing-md $spacing-lg;
+
+        .p-toast-message-icon {
+          font-size: 1.5rem;
+        }
+
+        .p-toast-message-text {
+          .p-toast-summary {
+            font-size: $font-size-base;
+          }
+
+          .p-toast-detail {
+            font-size: $font-size-xs;
+          }
+        }
+
+        .p-toast-icon-close {
+          width: 1.75rem;
+          height: 1.75rem;
+
+          .p-toast-icon-close-icon {
+            font-size: $font-size-base;
+          }
+        }
+      }
+    }
+  }
+}
+

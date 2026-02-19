@@ -1,0 +1,546 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Bluetooth Headphones",
+      "description": "Premium wireless headphones with active noise cancellation, 30-hour battery life, and superior sound quality. Perfect for music lovers and professionals.",
+      "price": 129.99,
+      "category": "electronics",
+      "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop"
+      ],
+      "stock": 45,
+      "rating": 4.5,
+      "reviews": 128,
+      "featured": true
+    },
+    {
+      "id": 2,
+      "name": "Smart Watch Series 5",
+      "description": "Advanced fitness tracking, heart rate monitor, GPS, water-resistant design. Stay connected and healthy with this cutting-edge smartwatch.",
+      "price": 299.99,
+      "category": "electronics",
+      "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop"
+      ],
+      "stock": 32,
+      "rating": 4.7,
+      "reviews": 89,
+      "featured": true
+    },
+    {
+      "id": 3,
+      "name": "Leather Messenger Bag",
+      "description": "Handcrafted genuine leather messenger bag with multiple compartments. Perfect for work, travel, or everyday use.",
+      "price": 89.99,
+      "category": "fashion",
+      "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop"
+      ],
+      "stock": 18,
+      "rating": 4.3,
+      "reviews": 56,
+      "featured": false
+    },
+    {
+      "id": 4,
+      "name": "Portable Coffee Maker",
+      "description": "Compact espresso maker for travelers and coffee enthusiasts. Enjoy barista-quality coffee anywhere, anytime.",
+      "price": 49.99,
+      "category": "home-kitchen",
+      "imageUrl": "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=500&h=500&fit=crop"
+      ],
+      "stock": 67,
+      "rating": 4.1,
+      "reviews": 42,
+      "featured": false
+    },
+    {
+      "id": 5,
+      "name": "Running Shoes Pro",
+      "description": "Lightweight, breathable running shoes with advanced cushioning technology. Designed for marathon runners and fitness enthusiasts.",
+      "price": 119.99,
+      "category": "sports",
+      "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop"
+      ],
+      "stock": 54,
+      "rating": 4.6,
+      "reviews": 112,
+      "featured": true
+    },
+    {
+      "id": 6,
+      "name": "4K Action Camera",
+      "description": "Waterproof 4K action camera with image stabilization. Capture your adventures in stunning detail.",
+      "price": 199.99,
+      "category": "electronics",
+      "imageUrl": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&h=500&fit=crop"
+      ],
+      "stock": 28,
+      "rating": 4.4,
+      "reviews": 73,
+      "featured": false
+    },
+    {
+      "id": 7,
+      "name": "Organic Green Tea Set",
+      "description": "Premium organic green tea collection with 6 varieties. Rich in antioxidants and delicious flavor.",
+      "price": 34.99,
+      "category": "food-beverages",
+      "imageUrl": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=500&h=500&fit=crop"
+      ],
+      "stock": 91,
+      "rating": 4.8,
+      "reviews": 156,
+      "featured": true
+    },
+    {
+      "id": 8,
+      "name": "Wireless Keyboard & Mouse Combo",
+      "description": "Ergonomic wireless keyboard and mouse set with long battery life. Perfect for productivity and comfort.",
+      "price": 59.99,
+      "category": "electronics",
+      "imageUrl": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&h=500&fit=crop"
+      ],
+      "stock": 73,
+      "rating": 4.2,
+      "reviews": 64,
+      "featured": false
+    },
+    {
+      "id": 9,
+      "name": "Yoga Mat Premium",
+      "description": "Extra thick, non-slip yoga mat with carrying strap. Ideal for yoga, pilates, and fitness exercises.",
+      "price": 39.99,
+      "category": "sports",
+      "imageUrl": "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500&h=500&fit=crop"
+      ],
+      "stock": 102,
+      "rating": 4.5,
+      "reviews": 98,
+      "featured": false
+    },
+    {
+      "id": 10,
+      "name": "Desk Lamp LED",
+      "description": "Adjustable LED desk lamp with USB charging port. Multiple brightness levels and color temperatures.",
+      "price": 44.99,
+      "category": "home-kitchen",
+      "imageUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&h=500&fit=crop"
+      ],
+      "stock": 59,
+      "rating": 4.3,
+      "reviews": 47,
+      "featured": false
+    },
+    {
+      "id": 11,
+      "name": "Stainless Steel Water Bottle",
+      "description": "Insulated stainless steel water bottle keeps drinks cold for 24h, hot for 12h. BPA-free and eco-friendly.",
+      "price": 24.99,
+      "category": "sports",
+      "imageUrl": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&h=500&fit=crop"
+      ],
+      "stock": 145,
+      "rating": 4.7,
+      "reviews": 203,
+      "featured": false
+    },
+    {
+      "id": 12,
+      "name": "Canvas Backpack",
+      "description": "Durable canvas backpack with laptop compartment. Stylish and functional for school, work, or travel.",
+      "price": 54.99,
+      "category": "fashion",
+      "imageUrl": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop",
+      "images": [
+        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop"
+      ],
+      "stock": 76,
+      "rating": 4.4,
+      "reviews": 81,
+      "featured": false
+    }
+  ],
+  "categories": [
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "description": "Latest gadgets and electronic devices"
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion",
+      "description": "Trendy clothing and accessories"
+    },
+    {
+      "id": "home-kitchen",
+      "name": "Home & Kitchen",
+      "description": "Everything for your home"
+    },
+    {
+      "id": "sports",
+      "name": "Sports",
+      "description": "Sports and fitness equipment"
+    },
+    {
+      "id": "food-beverages",
+      "name": "Food & Beverages",
+      "description": "Gourmet food and drinks"
+    }
+  ],
+  "orders": [
+    {
+      "items": [
+        {
+          "product": {
+            "id": 8,
+            "name": "Wireless Keyboard & Mouse Combo",
+            "description": "Ergonomic wireless keyboard and mouse set with long battery life. Perfect for productivity and comfort.",
+            "price": 59.99,
+            "category": "Electronics",
+            "imageUrl": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&h=500&fit=crop",
+            "images": [
+              "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&h=500&fit=crop"
+            ],
+            "stock": 73,
+            "rating": 4.2,
+            "reviews": 64,
+            "featured": false
+          },
+          "quantity": 3
+        }
+      ],
+      "shippingInfo": {
+        "fullName": "dsdd",
+        "email": "esmailhelal6@gmail.com",
+        "phone": "0113639837",
+        "address": "dsfdsfdsdffdsf fdfsdfs",
+        "city": "cairo",
+        "state": "test",
+        "zipCode": "10001",
+        "paymentMethod": "credit_card"
+      },
+      "paymentMethod": "credit_card",
+      "subtotal": 179.97,
+      "tax": 14.3976,
+      "total": 194.3676,
+      "createdAt": "2026-02-17T11:19:46.427Z",
+      "status": "pending",
+      "id": 1
+    },
+    {
+      "items": [
+        {
+          "product": {
+            "id": 3,
+            "name": "Leather Messenger Bag",
+            "description": "Handcrafted genuine leather messenger bag with multiple compartments. Perfect for work, travel, or everyday use.",
+            "price": 89.99,
+            "category": "fashion",
+            "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop",
+            "images": [
+              "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop"
+            ],
+            "stock": 18,
+            "rating": 4.3,
+            "reviews": 56,
+            "featured": false
+          },
+          "quantity": 1
+        }
+      ],
+      "shippingInfo": {
+        "fullName": "dsdd",
+        "email": "zxcxz@esmail.com",
+        "phone": "0113639837",
+        "address": "dsfdsfdsdffdsf fdfsdfs",
+        "city": "ss",
+        "state": "ss",
+        "zipCode": "10002",
+        "paymentMethod": "credit_card"
+      },
+      "paymentMethod": "credit_card",
+      "subtotal": 89.99,
+      "tax": 7.199199999999999,
+      "total": 97.1892,
+      "createdAt": "2026-02-17T11:48:36.609Z",
+      "status": "pending",
+      "id": 2
+    },
+    {
+      "items": [
+        {
+          "product": {
+            "id": 2,
+            "name": "Smart Watch Series 5",
+            "description": "Advanced fitness tracking, heart rate monitor, GPS, water-resistant design. Stay connected and healthy with this cutting-edge smartwatch.",
+            "price": 299.99,
+            "category": "electronics",
+            "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop",
+            "images": [
+              "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop"
+            ],
+            "stock": 32,
+            "rating": 4.7,
+            "reviews": 89,
+            "featured": true
+          },
+          "quantity": 3
+        }
+      ],
+      "shippingInfo": {
+        "fullName": "dsdd",
+        "email": "zxcxz@esmail.com",
+        "phone": "0113639837",
+        "address": "dsfdsfdsdffdsf fdfsdfs",
+        "city": "ss",
+        "state": "ss",
+        "zipCode": "10002",
+        "paymentMethod": "credit_card"
+      },
+      "paymentMethod": "credit_card",
+      "subtotal": 899.97,
+      "tax": 71.9976,
+      "total": 971.9676000000001,
+      "createdAt": "2026-02-17T11:52:10.238Z",
+      "status": "pending",
+      "id": 3
+    },
+    {
+      "items": [
+        {
+          "product": {
+            "id": 1,
+            "name": "Wireless Bluetooth Headphones",
+            "description": "Premium wireless headphones with active noise cancellation, 30-hour battery life, and superior sound quality. Perfect for music lovers and professionals.",
+            "price": 129.99,
+            "category": "electronics",
+            "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+            "images": [
+              "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+              "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop"
+            ],
+            "stock": 45,
+            "rating": 4.5,
+            "reviews": 128,
+            "featured": true
+          },
+          "quantity": 8
+        }
+      ],
+      "shippingInfo": {
+        "fullName": "dsdd",
+        "email": "zxcxz@esmail.com",
+        "phone": "0113639837",
+        "address": "dsfdsfdsdffdsf fdfsdfs",
+        "city": "ss",
+        "state": "ss",
+        "zipCode": "10002",
+        "paymentMethod": "credit_card"
+      },
+      "paymentMethod": "credit_card",
+      "subtotal": 1039.92,
+      "tax": 83.1936,
+      "total": 1123.1136000000001,
+      "createdAt": "2026-02-17T11:56:49.196Z",
+      "status": "pending",
+      "id": 4
+    },
+    {
+      "items": [
+        {
+          "product": {
+            "id": 1,
+            "name": "Wireless Bluetooth Headphones",
+            "description": "Premium wireless headphones with active noise cancellation, 30-hour battery life, and superior sound quality. Perfect for music lovers and professionals.",
+            "price": 129.99,
+            "category": "electronics",
+            "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+            "images": [
+              "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+              "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop"
+            ],
+            "stock": 45,
+            "rating": 4.5,
+            "reviews": 128,
+            "featured": true
+          },
+          "quantity": 3
+        }
+      ],
+      "shippingInfo": {
+        "fullName": "dsdd",
+        "email": "zxcxz@esmail.com",
+        "phone": "0113639837",
+        "address": "dsfdsfdsdffdsf fdfsdfs",
+        "city": "ss",
+        "state": "ss",
+        "zipCode": "10002",
+        "paymentMethod": "credit_card"
+      },
+      "paymentMethod": "credit_card",
+      "subtotal": 389.97,
+      "tax": 31.1976,
+      "total": 421.16760000000005,
+      "createdAt": "2026-02-17T12:47:52.815Z",
+      "status": "pending",
+      "id": 5
+    },
+    {
+      "items": [
+        {
+          "product": {
+            "id": 6,
+            "name": "4K Action Camera",
+            "description": "Waterproof 4K action camera with image stabilization. Capture your adventures in stunning detail.",
+            "price": 199.99,
+            "category": "electronics",
+            "imageUrl": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&h=500&fit=crop",
+            "images": [
+              "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&h=500&fit=crop"
+            ],
+            "stock": 28,
+            "rating": 4.4,
+            "reviews": 73,
+            "featured": false
+          },
+          "quantity": 2
+        },
+        {
+          "product": {
+            "id": 8,
+            "name": "Wireless Keyboard & Mouse Combo",
+            "description": "Ergonomic wireless keyboard and mouse set with long battery life. Perfect for productivity and comfort.",
+            "price": 59.99,
+            "category": "electronics",
+            "imageUrl": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&h=500&fit=crop",
+            "images": [
+              "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&h=500&fit=crop"
+            ],
+            "stock": 73,
+            "rating": 4.2,
+            "reviews": 64,
+            "featured": false
+          },
+          "quantity": 26
+        }
+      ],
+      "shippingInfo": {
+        "fullName": "sdsadsad esmail sdsadsad",
+        "email": "esmailhelal6@gmail.com",
+        "phone": "0113639837",
+        "address": "dsfdsfdsdffdsf fdfsdfs",
+        "city": "ss",
+        "state": "ss",
+        "zipCode": "10002",
+        "paymentMethod": "credit_card"
+      },
+      "paymentMethod": "credit_card",
+      "subtotal": 1959.72,
+      "tax": 156.7776,
+      "total": 2116.4976,
+      "createdAt": "2026-02-17T13:13:42.009Z",
+      "status": "pending",
+      "id": 6
+    },
+    {
+      "items": [
+        {
+          "product": {
+            "id": 2,
+            "name": "Smart Watch Series 5",
+            "description": "Advanced fitness tracking, heart rate monitor, GPS, water-resistant design. Stay connected and healthy with this cutting-edge smartwatch.",
+            "price": 299.99,
+            "category": "electronics",
+            "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop",
+            "images": [
+              "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop"
+            ],
+            "stock": 32,
+            "rating": 4.7,
+            "reviews": 89,
+            "featured": true
+          },
+          "quantity": 7
+        }
+      ],
+      "shippingInfo": {
+        "fullName": "sdsadsad esmail sdsadsad",
+        "email": "esmailhelal6@gmail.com",
+        "phone": "0113639837",
+        "address": "dsfdsfdsdffdsf fdfsdfs",
+        "city": "ss",
+        "state": "ss",
+        "zipCode": "10002",
+        "paymentMethod": "credit_card"
+      },
+      "paymentMethod": "credit_card",
+      "subtotal": 2099.9300000000003,
+      "tax": 167.9944,
+      "total": 2267.9244000000003,
+      "createdAt": "2026-02-17T13:40:16.447Z",
+      "status": "pending",
+      "id": 7
+    },
+    {
+      "items": [
+        {
+          "product": {
+            "id": 3,
+            "name": "Leather Messenger Bag",
+            "description": "Handcrafted genuine leather messenger bag with multiple compartments. Perfect for work, travel, or everyday use.",
+            "price": 89.99,
+            "category": "fashion",
+            "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop",
+            "images": [
+              "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop"
+            ],
+            "stock": 18,
+            "rating": 4.3,
+            "reviews": 56,
+            "featured": false
+          },
+          "quantity": 1
+        }
+      ],
+      "shippingInfo": {
+        "fullName": "dsdd",
+        "email": "zxcxz@esmail.com",
+        "phone": "0113639837",
+        "address": "dsfdsfdsdffdsf fdfsdfs",
+        "city": "ss",
+        "state": "ss",
+        "zipCode": "10002",
+        "paymentMethod": "credit_card"
+      },
+      "paymentMethod": "credit_card",
+      "subtotal": 89.99,
+      "tax": 7.199199999999999,
+      "total": 97.1892,
+      "createdAt": "2026-02-17T20:04:03.925Z",
+      "status": "pending",
+      "id": 8
+    }
+  ]
+}

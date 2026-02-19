@@ -1,0 +1,37 @@
+<header class="header">
+  <div class="container header-content">
+    <div class="logo" (click)="navigateToHome()">
+      <i class="pi pi-shopping-cart"></i>
+      <span>E-Shop</span>
+    </div>
+
+    <nav class="navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        Home
+      </a>
+    </nav>
+
+    <div class="actions">
+      <!-- Notification Center -->
+      <div class="action-item">
+        <app-notification-center></app-notification-center>
+      </div>
+
+      <!-- Cart Icon -->
+      <div class="action-item badge-container">
+        <button 
+          pButton 
+          type="button" 
+          icon="pi pi-shopping-cart" 
+          class="p-button-rounded p-button-text"
+          (click)="navigateToCart()">
+        </button>
+        <p-badge 
+          *ngIf="cartItemCount > 0" 
+          [value]="cartItemCount.toString()" 
+          severity="info">
+        </p-badge>
+      </div>
+    </div>
+  </div>
+</header>

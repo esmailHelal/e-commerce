@@ -1,0 +1,71 @@
+// PrimeNG Button Overrides
+
+.p-button {
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-2xl;
+  transition: $transition-all;
+
+  &:hover {
+    @include hover-lift;
+  }
+
+  &.p-button-success {
+    background: $success-color;
+    border-color: $success-color;
+    box-shadow: $shadow-button-success;
+
+    &:hover {
+      background: $success-dark;
+      border-color: $success-dark;
+    }
+  }
+
+  &.p-button-primary {
+    background: $primary-color;
+    border-color: $primary-color;
+    box-shadow: $shadow-button;
+
+    &:hover {
+      background: $primary-dark;
+      border-color: $primary-dark;
+    }
+  }
+
+  &.p-button-secondary {
+    background: $gray-200;
+    border-color: $gray-200;
+    color: $text-secondary;
+    box-shadow: $shadow-md;
+
+    &:hover {
+      background: $gray-300;
+      border-color: $gray-300;
+    }
+  }
+
+  &.p-button-danger {
+    background: $danger-color;
+    border-color: $danger-color;
+
+    &:hover {
+      background: $danger-dark;
+      border-color: $danger-dark;
+    }
+  }
+
+  &.p-button-rounded {
+    border-radius: $radius-full;
+  }
+
+  &.p-button-text {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    &:hover {
+      background: rgba($primary-color, 0.05);
+    }
+  }
+}
+

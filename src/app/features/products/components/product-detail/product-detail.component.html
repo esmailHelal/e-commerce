@@ -1,0 +1,135 @@
+<div class="container">
+  <div *ngIf="loading$ | async" class="loading-container">
+    <p-progressSpinner></p-progressSpinner>
+  </div>
+
+  <div *ngIf="!(loading$ | async) && product" class="product-detail">
+    <!-- Breadcrumb -->
+    <p-breadcrumb [model]="breadcrumbItems" [home]="home" class="mb-3"></p-breadcrumb>
+
+    <!-- Product Details -->
+    <div class="product-content">
+      <div class="product-gallery">
+        <div class="main-image">
+          <img [src]="getImages()[selectedImageIndex]" [alt]="product.name">
+        </div>
+        <div class="thumbnail-gallery" *ngIf="getImages().length > 1">
+          <img 
+            *ngFor="let image of getImages(); let i = index"
+            [src]="image"
+            [alt]="product.name"
+            [class.active]="i === selectedImageIndex"
+            (click)="selectImage(i)">
+        </div>
+      </div>
+
+      <div class="product-details">
+        <h1 class="product-title">{{ product.name }}</h1>
+        
+        <div class="product-meta">
+          <p-tag [value]="getCategoryName(product.category)" severity="info"></p-tag>
+          
+          <div class="rating-section" *ngIf="product.rating">
+            <p-rating 
+              [(ngModel)]="product.rating" 
+              [readonly]="true" 
+              [cancel]="false">
+            </p-rating>
+            <span class="reviews-text">({{ product.reviews || 0 }} reviews)</span>
+          </div>
+        </div>
+
+        <div class="price-section">
+          <span class="price">${{ product.price.toFixed(2) }}</span>
+          <p-tag 
+            *ngIf="product.stock > 0" 
+            severity="success" 
+            value="In Stock"
+            [style]="{'margin-left': '1rem'}">
+          </p-tag>
+          <p-tag 
+            *ngIf="product.stock === 0" 
+            severity="danger" 
+            value="Out of Stock"
+            [style]="{'margin-left': '1rem'}">
+          </p-tag>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="description-section">
+          <h3>Description</h3>
+          <p>{{ product.description }}</p>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="purchase-section" *ngIf="product.stock > 0">
+          <div class="quantity-selector">
+            <label>Quantity:</label>
+            <p-inputNumber 
+              [(ngModel)]="quantity" 
+              [showButtons]="true" 
+              [min]="1" 
+              [max]="product.stock"
+              buttonLayout="horizontal"
+              [step]="1"
+              decrementButtonClass="p-button-danger"
+              incrementButtonClass="p-button-success">
+            </p-inputNumber>
+            <span class="stock-info">{{ product.stock }} available</span>
+          </div>
+
+          <button 
+            pButton 
+            type="button" 
+            label="Add to Cart" 
+            icon="pi pi-shopping-cart"
+            class="p-button-lg p-button-success"
+            (click)="addToCart()">
+          </button>
+        </div>
+
+        <button 
+          pButton 
+          type="button" 
+          label="Back to Products" 
+          icon="pi pi-arrow-left"
+          class="p-button-text mt-3"
+          (click)="goBack()">
+        </button>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="related-products" *ngIf="relatedProducts.length > 0">
+      <h2>You May Also Like</h2>
+      <div class="related-grid">
+        <p-card 
+          *ngFor="let relatedProduct of relatedProducts"
+          class="related-card"
+          (click)="viewRelatedProduct(relatedProduct)">
+          <ng-template pTemplate="header">
+            <img 
+              [src]="relatedProduct.imageUrl" 
+              [alt]="relatedProduct.name"
+              class="related-image">
+          </ng-template>
+          <h4>{{ relatedProduct.name }}</h4>
+          <p class="related-price">${{ relatedProduct.price.toFixed(2) }}</p>
+        </p-card>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!(loading$ | async) && !product" class="error-state">
+    <i class="pi pi-exclamation-triangle" style="font-size: 4rem; color: #e74c3c;"></i>
+    <h2>Product Not Found</h2>
+    <button 
+      pButton 
+      type="button" 
+      label="Back to Products" 
+      (click)="goBack()">
+    </button>
+  </div>
+</div>

@@ -1,0 +1,161 @@
+// PrimeNG Form Controls Overrides
+
+// Dropdowns
+.p-dropdown {
+  min-width: 200px;
+  border: 2px solid $border-color;
+  border-radius: $radius-lg;
+  background: $bg-primary;
+  transition: $transition-all;
+
+  &:not(.p-disabled):hover {
+    border-color: $border-dark;
+  }
+
+  &:not(.p-disabled).p-focus {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 4px rgba($primary-color, 0.1);
+  }
+
+  .p-dropdown-label {
+    padding: $spacing-md $spacing-md;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    border: unset;
+  }
+
+  .p-dropdown-trigger {
+    width: 2.5rem;
+    color: $text-muted;
+  }
+}
+
+.p-dropdown-panel {
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xl;
+  border: 1px solid $border-color;
+  margin-top: $spacing-sm;
+
+  .p-dropdown-items {
+    padding: $spacing-sm;
+
+    .p-dropdown-item {
+      border-radius: $radius-md;
+      padding: $spacing-md $spacing-md;
+      margin: 0.125rem 0;
+      transition: $transition-all;
+
+      &:not(.p-highlight):not(.p-disabled):hover {
+        background: $gray-100;
+        color: $primary-darker;
+      }
+
+      &.p-highlight {
+        background: $primary-color;
+        color: $white;
+      }
+    }
+  }
+}
+
+// Input Text
+.p-inputtext {
+  width: 100%;
+  padding: $spacing-md $spacing-lg;
+  font-size: $font-size-base;
+  border: 2px solid $border-color;
+  border-radius: $radius-lg;
+  transition: $transition-all;
+  background: $bg-primary;
+  box-shadow: $shadow-sm;
+
+  &:enabled:hover {
+    border-color: $border-dark;
+    box-shadow: $shadow-md;
+  }
+
+  &:enabled:focus {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 4px rgba($primary-color, 0.1), $shadow-md;
+  }
+
+  &::placeholder {
+    color: $text-light;
+    font-weight: $font-weight-normal;
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: $danger-color;
+    box-shadow: 0 0 0 3px rgba($danger-color, 0.1);
+  }
+}
+
+// Input Icon
+.p-input-icon-left {
+  width: 100%;
+  
+  > i {
+    color: $text-light;
+    font-size: $font-size-lg;
+    left: $spacing-lg;
+    top: 34%;
+  }
+
+  .p-inputtext {
+    padding-left: 3rem;
+  }
+}
+
+// Input Number
+.p-inputnumber {
+  .p-inputnumber-input {
+    text-align: center;
+    font-weight: $font-weight-semibold;
+    border-radius: $radius-md;
+    border: 2px solid $border-color;
+    transition: $transition-all;
+
+    &:enabled:hover {
+      border-color: $border-dark;
+    }
+
+    &:enabled:focus {
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+
+  .p-inputnumber-button {
+    background: $gray-100;
+    border: 2px solid $border-color;
+    color: $text-muted;
+    transition: $transition-all;
+    border-radius: $radius-md;
+
+    &:hover {
+      background: $gray-200;
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+}
+
+// Radio Button
+.p-radiobutton {
+  .p-radiobutton-box {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: $radius-full;
+    border: 2px solid $border-dark;
+    transition: $transition-all;
+
+    &.p-highlight {
+      border-color: $primary-color;
+      background: $primary-color;
+    }
+  }
+}
+

@@ -1,0 +1,217 @@
+// Product Card Styles - Modern Enhanced Design
+
+.product-card-wrapper {
+  .product-card {
+    height: 100%;
+    transition: all 0.4s $ease-in-out;
+    cursor: pointer;
+    border-radius: $radius-xl;
+    border: 1px solid $border-color;
+    overflow: hidden;
+    background: $bg-primary;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+
+    // PrimeNG Card Overrides
+    
+      .p-card-header {
+        overflow: hidden;
+        border-radius: $radius-xl $radius-xl 0 0;
+        background: $bg-light;
+        padding: 0;
+        margin: 0;
+        position: relative;
+      }
+
+      .p-card-body {
+        padding: $spacing-2xl;
+      }
+
+      .p-card-content {
+        padding: 0;
+      }
+    
+
+    .product-image {
+      width: 100%;
+      height: 280px;
+      @include image-cover;
+      transition: all 0.5s $ease-in-out;
+      background: linear-gradient(135deg, $gray-50 0%, $gray-100 100%);
+    }
+
+    .product-info {
+      .product-name {
+        font-size: $font-size-xl;
+        margin: 0 0 $spacing-md 0;
+        color: $text-primary;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-tight;
+        @include text-clamp(2);
+        min-height: 3rem;
+      }
+
+      .product-category {
+        color: $text-light;
+        font-size: $font-size-xs;
+        margin: 0 0 $spacing-lg 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: $font-weight-bold;
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: linear-gradient(135deg, rgba($primary-color, 0.1) 0%, rgba($primary-color, 0.05) 100%);
+        border-radius: $radius-full;
+        color: $primary-color;
+      }
+
+      .product-rating {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+        margin-bottom: $spacing-lg;
+        padding: $spacing-md 0;
+
+        
+          .p-rating {
+            gap: 0.25rem;
+            
+            .p-rating-icon {
+              font-size: 1.1rem;
+              color: $star-color;
+              transition: all 0.2s ease;
+              filter: drop-shadow(0 1px 2px rgba($star-color, 0.3));
+            }
+          }
+        
+
+        .reviews-count {
+          color: $text-muted;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-semibold;
+          background: $gray-100;
+          padding: 0.25rem 0.75rem;
+          border-radius: $radius-full;
+        }
+      }
+
+      .product-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: $spacing-lg;
+        padding-top: $spacing-lg;
+        border-top: 2px solid $border-light;
+
+        .product-price {
+          font-size: 2rem;
+          font-weight: $font-weight-extrabold;
+          background: linear-gradient(135deg, $primary-color 0%, $primary-darker 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          letter-spacing: -0.5px;
+        }
+
+        
+          .p-tag {
+            padding: 0.5rem 1rem;
+            font-size: $font-size-xs;
+            font-weight: $font-weight-bold;
+            border-radius: $radius-md;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: $success-color;
+            color: $white;
+            box-shadow: 0 4px 12px rgba($success-color, 0.35);
+            border: none;
+          }
+        
+      }
+    }
+
+    // Hover Effects
+    &:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15), 
+                  0 0 0 1px rgba($primary-color, 0.1);
+      border-color: rgba($primary-color, 0.3);
+
+      .product-image {
+        transform: scale(1.08);
+      }
+
+      .product-name {
+        color: $primary-color;
+      }
+
+      .product-category {
+        background: linear-gradient(135deg, rgba($primary-color, 0.15) 0%, rgba($primary-color, 0.08) 100%);
+      }
+    }
+
+    // Active/Focus State
+    &:active {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+// Product Grid Enhancement
+.products-grid {
+  .product-card-wrapper {
+    animation: fadeInUp 0.6s ease-out backwards;
+    
+    @for $i from 1 through 12 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.05}s;
+      }
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive Product Cards
+@include mobile {
+  .product-card-wrapper {
+    .product-card {
+      .product-image {
+        height: 220px;
+      }
+
+      
+        .p-card-body {
+          padding: $spacing-lg;
+        }
+      
+
+      .product-info {
+        .product-name {
+          font-size: $font-size-lg;
+          min-height: auto;
+        }
+
+        .product-footer {
+          .product-price {
+            font-size: $font-size-2xl;
+          }
+        }
+      }
+
+      &:hover {
+        transform: translateY(-6px);
+      }
+    }
+  }
+}
+

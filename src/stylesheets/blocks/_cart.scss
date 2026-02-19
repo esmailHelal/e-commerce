@@ -1,0 +1,510 @@
+// Cart Page Styles - Complete Redesign with Smaller Fonts
+
+.cart-header {
+  margin-bottom: $spacing-2xl;
+  padding: $spacing-lg 0;
+
+  h1 {
+    color: $text-primary;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    letter-spacing: -0.3px;
+  }
+}
+
+.empty-cart {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-4xl $spacing-xl;
+  text-align: center;
+  background: $gradient-light;
+  border-radius: $radius-lg;
+  border: 2px dashed $border-dark;
+
+  i {
+    font-size: 4rem;
+    color: $border-dark;
+    margin-bottom: $spacing-xl;
+  }
+
+  h2 {
+    margin: $spacing-md 0 $spacing-sm 0;
+    color: $text-secondary;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-semibold;
+  }
+
+  p {
+    color: $text-light;
+    font-size: $font-size-sm;
+    margin-bottom: $spacing-xl;
+  }
+
+  .p-button {
+    padding: $spacing-sm $spacing-lg;
+    font-size: $font-size-base;
+    border-radius: $radius-md;
+  }
+}
+
+  .cart-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: $spacing-2xl;
+
+
+  .cart-items {
+    .p-card {
+      border-radius: $radius-lg;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      background: $bg-primary;
+      overflow: hidden;
+
+    
+        .p-card-body {
+          padding: 0;
+        }
+        .p-card-content {
+          padding: 0;
+        }
+      
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 140px 1fr 200px;
+      gap: $spacing-xl;
+      padding: $spacing-xl;
+      border-bottom: 1px solid $border-light;
+      transition: $transition-all;
+
+      &:hover {
+        background: rgba($primary-color, 0.01);
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .item-image {
+        overflow: hidden;
+        border-radius: $radius-md;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        transition: $transition-all;
+        background: $bg-light;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: $spacing-sm;
+
+        &:hover {
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+          width: 100%;
+          height: 140px;
+          object-fit: contain;
+          border-radius: $radius-sm;
+        }
+      }
+
+      .item-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: $spacing-sm;
+
+        h3 {
+          margin: 0;
+          font-size: $font-size-lg;
+          color: $text-primary;
+          font-weight: $font-weight-semibold;
+          line-height: $line-height-tight;
+        }
+
+        .item-category {
+          color: $primary-color;
+          font-size: 0.7rem;
+          margin: 0;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          font-weight: $font-weight-bold;
+          display: inline-block;
+          width: fit-content;
+          padding: 0.2rem 0.5rem;
+          background: rgba($primary-color, 0.08);
+          border-radius: $radius-sm;
+        }
+
+        .item-price {
+          font-weight: $font-weight-bold;
+          color: $primary-color;
+          font-size: $font-size-base;
+          margin: 0;
+        }
+      }
+
+      .item-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: $spacing-md;
+
+        .quantity-control {
+          display: flex;
+          flex-direction: column;
+          gap: $spacing-xs;
+
+          label {
+            font-size: 0.7rem;
+            color: $text-muted;
+            font-weight: $font-weight-medium;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+          }
+
+         .p-inputnumber {
+            display: flex;
+            align-items: center;
+            width: 100%;
+
+            .p-inputnumber-button-group {
+              display: flex;
+            }
+
+            .p-inputnumber-input.p-inputtext,
+            .p-inputnumber-input,
+            .p-inputnumber-input {
+              width: 50px !important;
+              min-width: 50px !important;
+              max-width: 50px !important;
+              text-align: center !important;
+              font-size: 0.875rem !important;
+              font-weight: 600 !important;
+              border-radius: 4px !important;
+              border: 1px solid #dee2e6 !important;
+              padding: 6px 4px !important;
+              background: #ffffff !important;
+              color: #212529 !important;
+              height: 34px !important;
+              line-height: 1 !important;
+              box-shadow: none !important;
+              
+              &:hover {
+                border-color: #3b82f6 !important;
+              }
+
+              &:focus {
+                border-color: #3b82f6 !important;
+                box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+                outline: none !important;
+              }
+            }
+
+            .p-inputnumber-button {
+              background: $primary-color;
+              border: none;
+              color: $white;
+              transition: $transition-all;
+              border-radius: $radius-sm;
+              width: 32px;
+              height: 34px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 0;
+              
+              &:hover {
+                background: $primary-dark;
+              }
+
+              &:active {
+                transform: scale(0.95);
+              }
+
+              .p-icon {
+                font-size: 0.875rem;
+              }
+            }
+
+            .p-inputnumber-button-up {
+              order: 3;
+              margin-left: $spacing-xs;
+            }
+
+            .p-inputnumber-button-down {
+              order: 1;
+              margin-right: $spacing-xs;
+            }
+          }
+        }
+
+        .item-total {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.2rem;
+          padding: $spacing-sm;
+          background: linear-gradient(135deg, rgba($success-color, 0.05) 0%, rgba($success-color, 0.02) 100%);
+          border-radius: $radius-sm;
+          border: 1px solid rgba($success-color, 0.12);
+
+          .total-label {
+            font-size: 0.65rem;
+            color: $text-muted;
+            font-weight: $font-weight-medium;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+          }
+
+          .total-price {
+            font-size: $font-size-xl;
+            font-weight: $font-weight-extrabold;
+            color: $success-color;
+            line-height: 1;
+          }
+        }
+
+        .p-button-danger {
+          background: transparent;
+          border: 1px solid rgba($danger-color, 0.2);
+          color: $danger-color;
+          font-weight: $font-weight-medium;
+          padding: $spacing-xs $spacing-sm;
+          border-radius: $radius-sm;
+          transition: $transition-all;
+          display: flex;
+          align-items: center;
+          gap: $spacing-xs;
+          justify-content: center;
+          font-size: 0.75rem;
+          text-transform: uppercase;
+          letter-spacing: 0.3px;
+
+          &:hover {
+            background: $danger-color;
+            border-color: $danger-color;
+            color: $white;
+          }
+
+          i {
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+  }
+
+  .cart-summary {
+    position: sticky;
+    top: $spacing-lg;
+    height: fit-content;
+    border-radius: $radius-lg;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: $bg-primary;
+    padding: $spacing-xl;
+    border: 1px solid $border-light;
+
+    h2 {
+      margin: 0 0 $spacing-xl 0;
+      color: $text-primary;
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      text-align: left;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: $spacing-sm 0;
+      font-size: $font-size-sm;
+      color: $text-secondary;
+      font-weight: $font-weight-medium;
+
+      &.total {
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-extrabold;
+        color: $primary-color;
+        margin-top: $spacing-xl;
+        padding-top: $spacing-xl;
+        border-top: 2px solid $border-light;
+      }
+
+      .discount {
+        color: $success-color;
+        font-weight: $font-weight-semibold;
+      }
+    }
+
+    .discount-section {
+      margin: $spacing-xl 0;
+      padding: $spacing-lg;
+      background: rgba($primary-color, 0.02);
+      border-radius: $radius-md;
+      border: 1px solid rgba($primary-color, 0.1);
+
+      h3 {
+        font-size: $font-size-sm;
+        margin: 0 0 $spacing-sm 0;
+        color: $text-primary;
+        font-weight: $font-weight-semibold;
+        display: flex;
+        align-items: center;
+        gap: $spacing-xs;
+
+        &::before {
+          content: '🎁';
+          font-size: $font-size-base;
+        }
+      }
+
+      .discount-input {
+        display: flex;
+        gap: $spacing-xs;
+
+        .discount-field {
+          flex: 1;
+
+         .p-inputtext {
+            width: 100%;
+            padding: $spacing-sm;
+            font-size: $font-size-sm;
+            border: 1px solid $border-color;
+            border-radius: $radius-sm;
+            transition: $transition-all;
+            background: $bg-primary;
+            font-weight: $font-weight-normal;
+
+            &:enabled:hover {
+              border-color: $border-dark;
+            }
+
+            &:enabled:focus {
+              border-color: $primary-color;
+              box-shadow: 0 0 0 2px rgba($primary-color, 0.1);
+            }
+
+            &::placeholder {
+              font-size: 0.8rem;
+            }
+          }
+        }
+
+        .p-button {
+          padding: $spacing-sm $spacing-md;
+          font-size: $font-size-sm;
+          border-radius: $radius-sm;
+          font-weight: $font-weight-semibold;
+          background: $primary-color;
+          border: none;
+
+          &:hover {
+            background: $primary-dark;
+          }
+        }
+      }
+
+      .discount-hint {
+        display: block;
+        margin-top: $spacing-sm;
+        color: $text-light;
+        font-size: 0.7rem;
+        text-align: center;
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+      margin-top: $spacing-xl;
+
+      .checkout-btn {
+        width: 100%;
+        padding: $spacing-md $spacing-lg;
+        font-size: $font-size-base;
+        border-radius: $radius-md;
+        background: $success-color;
+        border: none;
+        box-shadow: 0 2px 8px rgba($success-color, 0.25);
+        transition: $transition-all;
+        font-weight: $font-weight-semibold;
+
+        &:hover {
+          background: $success-dark;
+          box-shadow: 0 4px 12px rgba($success-color, 0.3);
+        }
+      }
+
+      .p-button-secondary {
+        background: $bg-light;
+        border: 1px solid $border-color;
+        color: $text-secondary;
+        padding: $spacing-sm $spacing-lg;
+        font-size: $font-size-sm;
+        border-radius: $radius-sm;
+        transition: $transition-all;
+        font-weight: $font-weight-medium;
+
+        &:hover {
+          background: $gray-200;
+          border-color: $border-dark;
+        }
+      }
+    }
+  }
+}
+
+@include respond-to($breakpoint-lg) {
+  .cart-content {
+    grid-template-columns: 1fr;
+    gap: $spacing-2xl;
+
+    .cart-summary {
+      position: static;
+    }
+
+    .cart-items {
+      .cart-item {
+        grid-template-columns: 100px 1fr;
+        
+        .item-actions {
+          grid-column: 1 / -1;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+      }
+    }
+  }
+}
+
+@include mobile {
+  .cart-content {
+    .cart-items {
+      .cart-item {
+        grid-template-columns: 1fr;
+        gap: $spacing-md;
+
+        .item-image {
+          img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+          }
+        }
+
+        .item-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    }
+
+    .cart-summary {
+      padding: $spacing-lg;
+    }
+  }
+}

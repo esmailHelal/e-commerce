@@ -1,0 +1,96 @@
+// Header Component Styles
+
+.header {
+  background: $white;
+  box-shadow: $shadow-sm;
+  padding: $spacing-md 0;
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+  border-bottom: 1px solid $border-light;
+
+  .header-content {
+    @include container;
+    @include flex-between;
+  }
+
+  .logo {
+    @include flex-center;
+    gap: $spacing-sm;
+    cursor: pointer;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $primary-color;
+    transition: $transition-color;
+
+    &:hover {
+      color: $primary-dark;
+    }
+
+    i {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  .navigation {
+    display: flex;
+    gap: $spacing-2xl;
+
+    a {
+      font-weight: $font-weight-semibold;
+      color: $text-secondary;
+      transition: $transition-color;
+      padding: $spacing-sm $spacing-md;
+      border-radius: $radius-md;
+
+      &:hover {
+        color: $primary-color;
+        background: rgba($primary-color, 0.05);
+      }
+
+      &.active {
+        color: $primary-color;
+        background: rgba($primary-color, 0.1);
+      }
+    }
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: $spacing-md;
+    align-items: center;
+
+    .action-item {
+      position: relative;
+
+      button {
+        background: transparent;
+        border: none;
+        font-size: $font-size-2xl;
+        color: $text-secondary;
+        transition: $transition-all;
+
+        &:hover {
+          color: $primary-color;
+          transform: scale(1.1);
+        }
+      }
+    }
+
+    // Badge Container
+    .badge-container {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+
+
+

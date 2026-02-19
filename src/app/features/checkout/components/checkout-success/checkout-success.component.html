@@ -1,0 +1,100 @@
+<div class="container">
+  <div class="success-content" *ngIf="order">
+    <div class="success-icon">
+      <i class="pi pi-check-circle"></i>
+    </div>
+
+    <h1>Order Placed Successfully!</h1>
+    <p class="success-message">Thank you for your order. We'll send you a confirmation email shortly.</p>
+
+    <p-card class="order-details">
+      <h2>Order Details</h2>
+      <p-divider></p-divider>
+
+      <div class="detail-row">
+        <span class="label">Order Number:</span>
+        <span class="value">#{{ order.id }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Order Date:</span>
+        <span class="value">{{ order.createdAt | date:'medium' }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Payment Method:</span>
+        <span class="value">{{ order.paymentMethod | titlecase }}</span>
+      </div>
+
+      <p-divider></p-divider>
+
+      <h3>Shipping Information</h3>
+      <div class="shipping-info">
+        <p><strong>{{ order.shippingInfo.fullName }}</strong></p>
+        <p>{{ order.shippingInfo.address }}</p>
+        <p>{{ order.shippingInfo.city }}, {{ order.shippingInfo.state }} {{ order.shippingInfo.zipCode }}</p>
+        <p>Phone: {{ order.shippingInfo.phone }}</p>
+        <p>Email: {{ order.shippingInfo.email }}</p>
+      </div>
+
+      <p-divider></p-divider>
+
+      <h3>Order Items</h3>
+      <div class="order-items">
+        <div class="order-item" *ngFor="let item of order.items">
+          <img [src]="item.product.imageUrl" [alt]="item.product.name">
+          <div class="item-info">
+            <span class="item-name">{{ item.product.name }}</span>
+            <span class="item-quantity">Quantity: {{ item.quantity }}</span>
+          </div>
+          <span class="item-price">${{ (item.product.price * item.quantity).toFixed(2) }}</span>
+        </div>
+      </div>
+
+      <p-divider></p-divider>
+
+      <div class="order-totals">
+        <div class="total-row">
+          <span>Subtotal:</span>
+          <span>${{ order.subtotal.toFixed(2) }}</span>
+        </div>
+
+        <div class="total-row">
+          <span>Tax:</span>
+          <span>${{ order.tax.toFixed(2) }}</span>
+        </div>
+
+        <div class="total-row" *ngIf="order.discount">
+          <span>Discount:</span>
+          <span class="discount">-${{ order.discount.toFixed(2) }}</span>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="total-row grand-total">
+          <span>Total:</span>
+          <span>${{ order.total.toFixed(2) }}</span>
+        </div>
+      </div>
+    </p-card>
+
+    <div class="action-buttons">
+      <button 
+        pButton 
+        type="button" 
+        label="Continue Shopping" 
+        icon="pi pi-shopping-bag"
+        class="p-button-lg p-button-success"
+        (click)="continueShopping()">
+      </button>
+      <button 
+        pButton 
+        type="button" 
+        label="Go to Home" 
+        icon="pi pi-home"
+        class="p-button-lg p-button-secondary"
+        (click)="goHome()">
+      </button>
+    </div>
+  </div>
+</div>

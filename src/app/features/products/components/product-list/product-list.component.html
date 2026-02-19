@@ -1,0 +1,107 @@
+<div class="container">
+  <div class="product-list-header">
+    <h1>Our Products</h1>
+    
+    <div class="filters-section">
+      <div class="search-box">
+        <span class="p-input-icon-left">
+          <i class="pi pi-search pi-search-icon-left"></i>
+          <input 
+            type="text" 
+            pInputText 
+            placeholder="Search products..." 
+            (input)="onSearch($event)"
+            [value]="searchTerm">
+        </span>
+      </div>
+
+      <div class="filter-controls">
+        <p-dropdown 
+          [(ngModel)]="selectedCategory" 
+          [options]="categories" 
+          optionLabel="name" 
+          optionValue="id"
+          placeholder="Select Category"
+          (onChange)="onCategoryChange()"
+          [style]="{'width':'200px'}">
+        </p-dropdown>
+
+        <p-dropdown 
+          [(ngModel)]="selectedSort" 
+          [options]="sortOptions" 
+          optionLabel="label" 
+          optionValue="value"
+          placeholder="Sort By"
+          (onChange)="onSortChange()"
+          [style]="{'width':'200px'}">
+        </p-dropdown>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading$ | async" class="loading-container">
+    <div class="grid grid-cols-4">
+      <p-skeleton *ngFor="let i of [1,2,3,4]" height="400px"></p-skeleton>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div *ngIf="!(loading$ | async) && products.length > 0" class="products-grid">
+    <div *ngFor="let product of products" class="product-card-wrapper">
+      <p-card (click)="viewProduct(product)" class="product-card clickable">
+        <ng-template pTemplate="header">
+          <img 
+            [src]="product.imageUrl" 
+            [alt]="product.name"
+            class="product-image">
+        </ng-template>
+        
+        <div class="product-info">
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-category">{{ getCategoryName(product.category) }}</p>
+          
+          <div class="product-rating" *ngIf="product.rating">
+            <p-rating 
+              [(ngModel)]="product.rating" 
+              [readonly]="true" 
+              [cancel]="false">
+            </p-rating>
+            <span class="reviews-count">({{ product.reviews || 0 }})</span>
+          </div>
+
+          <div class="product-footer">
+            <span class="product-price">${{ product.price.toFixed(2) }}</span>
+            <p-tag 
+              *ngIf="product.stock > 0" 
+              severity="success" 
+              value="In Stock">
+            </p-tag>
+            <p-tag 
+              *ngIf="product.stock === 0" 
+              severity="danger" 
+              value="Out of Stock">
+            </p-tag>
+          </div>
+        </div>
+      </p-card>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!(loading$ | async) && products.length === 0" class="empty-state">
+    <i class="pi pi-shopping-bag" style="font-size: 4rem; color: #ccc;"></i>
+    <h2>No products found</h2>
+    <p>Try adjusting your search or filter criteria</p>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!(loading$ | async) && products.length > 0" class="pagination-container">
+    <p-paginator 
+      [rows]="rows" 
+      [totalRecords]="totalRecords"
+      [first]="(currentPage - 1) * rows"
+      (onPageChange)="onPageChange($event)">
+    </p-paginator>
+  </div>
+</div>

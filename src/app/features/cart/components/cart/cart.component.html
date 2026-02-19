@@ -1,0 +1,155 @@
+<div class="container">
+  <div class="cart-header">
+    <h1>Shopping Cart</h1>
+  </div>
+
+  <!-- Empty Cart State -->
+  <div *ngIf="cart && cart.items.length === 0" class="empty-cart">
+    <i class="pi pi-shopping-cart" style="font-size: 5rem; color: #ccc;"></i>
+    <h2>Your cart is empty</h2>
+    <p>Add some products to get started!</p>
+    <button 
+      pButton 
+      type="button" 
+      label="Continue Shopping" 
+      icon="pi pi-arrow-left"
+      class="p-button-lg"
+      (click)="continueShopping()">
+    </button>
+  </div>
+
+  <!-- Cart with Items -->
+  <div *ngIf="cart && cart.items.length > 0" class="cart-content">
+    <div class="cart-items">
+      <p-card>
+        <div class="cart-item" *ngFor="let item of cart.items">
+          <div class="item-image">
+            <img [src]="item.product.imageUrl" [alt]="item.product.name">
+          </div>
+
+          <div class="item-info">
+            <h3>{{ item.product.name }}</h3>
+            <p class="item-category">{{ item.product.category }}</p>
+            <p class="item-price">${{ item.product.price.toFixed(2) }} each</p>
+            <p-tag 
+              *ngIf="item.product.stock > 0" 
+              severity="success" 
+              [value]="'Stock: ' + item.product.stock">
+            </p-tag>
+          </div>
+
+          <div class="item-actions">
+            <div class="quantity-control">
+              <label>Quantity:</label>
+              <p-inputNumber 
+                [(ngModel)]="item.quantity" 
+                [showButtons]="true" 
+                [min]="1" 
+                [max]="item.product.stock"
+                buttonLayout="horizontal"
+                [step]="1"
+                decrementButtonClass="p-button-secondary"
+                incrementButtonClass="p-button-secondary"
+                (onInput)="updateQuantity(item, item.quantity)">
+              </p-inputNumber>
+            </div>
+
+            <div class="item-total">
+              <span class="total-label">Subtotal:</span>
+              <span class="total-price">${{ getItemTotal(item).toFixed(2) }}</span>
+            </div>
+
+            <button 
+              pButton 
+              type="button" 
+              icon="pi pi-trash" 
+              label="Remove"
+              class="p-button-danger p-button-text"
+              (click)="removeItem(item)">
+            </button>
+          </div>
+        </div>
+      </p-card>
+    </div>
+
+    <div class="cart-summary">
+      <p-card>
+        <h2>Order Summary</h2>
+        <p-divider></p-divider>
+
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span>${{ cart.subtotal.toFixed(2) }}</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Tax (8%):</span>
+          <span>${{ cart.tax.toFixed(2) }}</span>
+        </div>
+
+        <div class="summary-row" *ngIf="cart.discount">
+          <span>Discount:</span>
+          <span class="discount">-${{ cart.discount.toFixed(2) }}</span>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="summary-row total">
+          <span>Total:</span>
+          <span>${{ cart.total.toFixed(2) }}</span>
+        </div>
+
+        <div class="discount-section">
+          <h3>Discount Code</h3>
+          <div class="discount-input">
+            <input 
+              type="text" 
+              pInputText 
+              [(ngModel)]="discountCode"
+              placeholder="Enter code"
+              class="discount-field">
+            <button 
+              pButton 
+              type="button" 
+              label="Apply" 
+              class="p-button-secondary"
+              (click)="applyDiscount()">
+            </button>
+          </div>
+          <small class="discount-hint">Try: SAVE10, SAVE20, WELCOME</small>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="action-buttons">
+          <button 
+            pButton 
+            type="button" 
+            label="Proceed to Checkout" 
+            icon="pi pi-check"
+            class="p-button-lg p-button-success checkout-btn"
+            (click)="proceedToCheckout()">
+          </button>
+
+          <button 
+            pButton 
+            type="button" 
+            label="Continue Shopping" 
+            icon="pi pi-arrow-left"
+            class="p-button-lg p-button-secondary"
+            (click)="continueShopping()">
+          </button>
+
+          <button 
+            pButton 
+            type="button" 
+            label="Clear Cart" 
+            icon="pi pi-trash"
+            class="p-button-text p-button-danger"
+            (click)="clearCart()">
+          </button>
+        </div>
+      </p-card>
+    </div>
+  </div>
+</div>

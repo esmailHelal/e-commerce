@@ -1,0 +1,24 @@
+// Main Styles
+// Central import file for all stylesheets
+
+// 1. Variables
+@import 'variables/index';
+
+// 2. Mixins
+@import 'mixins/index';
+
+// 3. Base Styles
+@import 'base/index';
+
+// 4. Components
+@import 'components/index';
+
+// 5. Blocks (Page-level styles)
+@import 'blocks/index';
+
+// 6. Third-party Libraries
+@import 'libraries/index';
+
+// 7. PrimeNG Overrides
+@import 'primeng/index';
+

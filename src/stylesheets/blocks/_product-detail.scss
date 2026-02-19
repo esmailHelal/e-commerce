@@ -1,0 +1,296 @@
+// Product Detail Page Styles
+
+.product-detail {
+  .product-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-3xl;
+    margin: $spacing-xl 0;
+    background: $bg-primary;
+    padding: $spacing-2xl;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-card;
+
+    .product-gallery {
+      .main-image {
+        width: 100%;
+        height: 500px;
+        overflow: hidden;
+        border-radius: $radius-xl;
+        box-shadow: $shadow-lg;
+        margin-bottom: $spacing-2xl;
+        background: $gradient-light;
+        transition: $transition-all;
+
+        &:hover {
+          transform: scale(1.02);
+          box-shadow: $shadow-3xl;
+
+          img {
+            transform: scale(1.05);
+          }
+        }
+
+        img {
+          @include image-cover;
+          transition: $transition-transform;
+        }
+      }
+
+      .thumbnail-gallery {
+        display: flex;
+        gap: $spacing-md;
+        flex-wrap: wrap;
+
+        img {
+          width: 90px;
+          height: 90px;
+          object-fit: cover;
+          border-radius: $radius-lg;
+          cursor: pointer;
+          border: 3px solid transparent;
+          transition: $transition-all;
+          box-shadow: $shadow-lg;
+
+          &:hover {
+            border-color: $primary-color;
+            @include hover-lift;
+            box-shadow: 0 6px 16px rgba($primary-color, 0.3);
+          }
+
+          &.active {
+            border-color: $primary-color;
+            box-shadow: 0 6px 16px rgba($primary-color, 0.4);
+            transform: translateY(-3px);
+          }
+        }
+      }
+    }
+
+    .product-details {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-2xl;
+
+      .product-title {
+        font-size: $font-size-5xl;
+        margin: 0;
+        color: $text-primary;
+        font-weight: $font-weight-bold;
+        letter-spacing: $letter-spacing-tight;
+        line-height: $line-height-tight;
+      }
+
+      .product-meta {
+        @include flex-between;
+        flex-wrap: wrap;
+        gap: $spacing-2xl;
+      }
+
+      .price-section {
+        @include flex-between;
+        padding: $spacing-2xl 0;
+        border-top: 1px solid $border-color;
+        border-bottom: 1px solid $border-color;
+
+        .price {
+          font-size: $font-size-6xl;
+          font-weight: $font-weight-bold;
+          @include gradient-text;
+        }
+      }
+
+      .description-section {
+        padding: $spacing-2xl;
+        background: $gradient-light;
+        border-radius: $radius-lg;
+        border: 1px solid $border-color;
+
+        h3 {
+          margin: 0 0 $spacing-md 0;
+          color: $text-primary;
+          font-size: $font-size-2xl;
+          font-weight: $font-weight-semibold;
+        }
+
+        p {
+          color: $text-secondary;
+          line-height: $line-height-loose;
+          font-size: $font-size-base;
+          margin: 0;
+        }
+      }
+
+      .purchase-section {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-2xl;
+        margin-top: $spacing-md;
+
+        .quantity-selector {
+          @include flex-between;
+          flex-wrap: wrap;
+          gap: $spacing-md;
+
+          label {
+            font-weight: $font-weight-semibold;
+            color: $text-secondary;
+            font-size: $font-size-lg;
+          }
+
+          .stock-info {
+            color: $success-color;
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            padding: $spacing-sm $spacing-md;
+            background: rgba($success-color, 0.1);
+            border-radius: $radius-md;
+          }
+        }
+
+        .back-link {
+          display: inline-flex;
+          align-items: center;
+          gap: $spacing-sm;
+          color: $primary-color;
+          text-decoration: none;
+          font-weight: $font-weight-semibold;
+          font-size: $font-size-base;
+          padding: $spacing-md $spacing-2xl;
+          border-radius: $radius-md;
+          transition: $transition-all;
+          background: rgba($primary-color, 0.05);
+
+          &:hover {
+            background: rgba($primary-color, 0.1);
+            transform: translateX(-5px);
+          }
+        }
+      }
+    }
+  }
+
+  .related-products {
+    margin-top: $spacing-5xl;
+
+    h2 {
+      margin-bottom: $spacing-2xl;
+      color: $text-primary;
+      font-size: $font-size-4xl;
+      font-weight: $font-weight-bold;
+      letter-spacing: $letter-spacing-tight;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: $spacing-xl;
+    }
+  }
+}
+
+.error-state {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-5xl $spacing-xl;
+  text-align: center;
+  background: $gradient-light;
+  border-radius: $radius-xl;
+  border: 2px dashed $border-dark;
+
+  i {
+    font-size: 5rem;
+    color: $border-dark;
+    margin-bottom: $spacing-2xl;
+  }
+
+  h2 {
+    margin: $spacing-md 0 $spacing-md 0;
+    color: $text-secondary;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-semibold;
+  }
+
+  p {
+    color: $text-light;
+    font-size: $font-size-base;
+    margin-bottom: $spacing-xl;
+  }
+}
+
+@include respond-to($breakpoint-lg) {
+  .product-detail {
+    .product-content {
+      grid-template-columns: 1fr;
+      gap: $spacing-2xl;
+      padding: $spacing-xl;
+
+      .product-gallery {
+        .main-image {
+          height: 400px;
+        }
+      }
+
+      .product-details {
+        .product-title {
+          font-size: $font-size-4xl;
+        }
+
+        .price-section .price {
+          font-size: $font-size-5xl;
+        }
+      }
+    }
+
+    .related-products {
+      .related-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+    }
+  }
+}
+
+@include mobile {
+  .product-detail {
+    .product-content {
+      padding: $spacing-lg;
+
+      .product-gallery {
+        .main-image {
+          height: 300px;
+        }
+
+        .thumbnail-gallery {
+          img {
+            width: 70px;
+            height: 70px;
+          }
+        }
+      }
+
+      .product-details {
+        .product-title {
+          font-size: $font-size-3xl;
+        }
+
+        .price-section .price {
+          font-size: $font-size-4xl;
+        }
+
+        .purchase-section {
+          .quantity-selector {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+        }
+      }
+    }
+
+    .related-products {
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+

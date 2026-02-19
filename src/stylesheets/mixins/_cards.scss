@@ -1,0 +1,32 @@
+// Card Mixins
+
+@mixin card-base {
+  background: $bg-primary;
+  border-radius: $radius-xl;
+  padding: $spacing-2xl;
+  box-shadow: $shadow-card;
+  transition: $transition-all;
+}
+
+@mixin card-hover {
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-3xl, 0 0 0 1px rgba(59, 130, 246, 0.1);
+    border-color: $primary-color;
+  }
+}
+
+@mixin card-product {
+  @include card-base;
+  cursor: pointer;
+  border: 1px solid $border-color;
+  overflow: hidden;
+
+  @include card-hover;
+}
+
+@mixin card-simple {
+  @include card-base;
+  border: 1px solid $border-color;
+}
+
